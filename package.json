@@ -1,0 +1,19 @@
+{
+  "name": "weight-space-programming",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Gogun, an interactive showcase of two hand-programmed neural networks",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "build": "node src/build.mjs",
+    "weights": "node models/v1/program.mjs && node models/v2/program.mjs",
+    "weights:v1": "node models/v1/program.mjs",
+    "weights:v2": "node models/v2/program.mjs",
+    "test": "node --test --test-concurrency=1 checks/model.test.mjs checks/replay.test.mjs checks/artifacts.test.mjs",
+    "test:site": "node --test checks/showcase.test.mjs",
+    "compare": "node checks/compare.mjs"
+  },
+  "dependencies": {
+    "@ruffle-rs/ruffle": "0.8.0"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "version": "v2",
+  "frames": 7062,
+  "stages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "final_score": 83310,
+  "timeline_frame": 40,
+  "gold": 2041,
+  "silver": 1372,
+  "coins": 3413,
+  "bonuses": 66,
+  "shots": 116,
+  "catches": 116,
+  "game_sha256": "5ed5a007e145c5217a59cf438da935f039ff51b994463bbc3a2a006fb785c784",
+  "weights_sha256": "232d4f25641e284c8fa9998be741043131d831f7776628db121d9a07d90562b6"
+}

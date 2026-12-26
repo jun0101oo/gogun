@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.onnx binary
+*.png binary
+*.gz binary
+models/*/weights.json linguist-generated=true
+evidence/** linguist-vendored=true

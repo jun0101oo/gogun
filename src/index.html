@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070f1c">
+  <meta name="description" content="Play Gogun or watch two neural networks clear six stages with hand-written weights and zero training. Pause to inspect each decision.">
+  <link rel="canonical" href="https://gogun.run/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gogun">
+  <meta property="og:url" content="https://gogun.run/">
+  <meta property="og:title" content="Gogun · Weight Space Programming">
+  <meta property="og:description" content="Can a neural network clear six stages without training? Play the game or watch two hand-programmed models and inspect their decisions.">
+  <meta property="og:image" content="https://gogun.run/preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="Gogun. Hand-written weights, zero training. A neural network lights up as it sends a mouse press.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gogun · Weight Space Programming">
+  <meta name="twitter:description" content="Play Gogun or watch two neural networks programmed by hand. Step through each jump, swing and coin pickup.">
+  <meta name="twitter:image" content="https://gogun.run/preview.png">
+  <meta name="twitter:image:alt" content="Gogun. Hand-written weights, zero training. A neural network lights up as it sends a mouse press.">
+  <title>Gogun · Weight Space Programming</title>
+  <link rel="icon" href="./gogun.svg" type="image/svg+xml">
+  <link rel="preload" href="./bridge.swf" as="fetch" crossorigin="anonymous">
+  <link rel="preload" href="./Gogun.en.swf" as="fetch" crossorigin="anonymous">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./ruffle/ruffle.js"></script>
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body data-mode="user">
+  <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24"><path d="M12 3v4M3 13H1m22 0h-2"/><rect x="3" y="7" width="18" height="13" rx="4"/><path d="M8.5 12v3m7-3v3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1zm0 0v15"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 4 14 8-14 8Z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7Z" fill="currentColor"/><path d="M19 5v14" stroke-width="2.8"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 9a8.4 8.4 0 1 1 .2 6"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 1 1-12 0Zm0 2H2v2a5 5 0 0 0 5 5m11-7h4v2a5 5 0 0 1-5 5m-5 3v6m-5 0h10"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="m12 4-6 5H2v6h4l6 5zm5 5 6 6m0-6-6 6"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="m12 4-6 5H2v6h4l6 5zm4 4q4 4 0 8m3-11q7 7 0 14"/></symbol>
+    <symbol id="i-circuit" viewBox="0 0 24 24"><circle cx="5" cy="4" r="2.5"/><circle cx="5" cy="12" r="2.5"/><circle cx="5" cy="20" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="m7 5.3 10 5.6M7.5 12h9M7 18.7l10-5.6"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 32 32" stroke="none"><circle cx="16" cy="16" r="15" fill="#c58227"/><circle cx="16" cy="15" r="14" fill="#ffd061" stroke="#ffe499" stroke-width="1.6"/><circle cx="16" cy="15" r="10.6" fill="#ffbd39" stroke="#b97719" stroke-width="1.35"/><path d="M12 11h8v8h-8z" fill="#80501c"/><path d="M12 19h8v1h-8z" fill="#fff5aa"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 1 3.4 7 7.6 1-5.5 5.4 1.3 7.6-6.8-3.6L5.2 22l1.3-7.6L1 9l7.6-1Z"/></symbol>
+    <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M5 10h14M12 2v8"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+  </svg>
+  <main>
+    <header class="masthead">
+      <div class="brand">
+        <img src="./gogun.svg" width="49" height="38" alt="">
+        <h1>Gogun</h1>
+        <span class="subtitle">Weight Space Programming</span>
+      </div>
+      <nav class="switch" aria-label="Play mode">
+        <button data-play="user" aria-pressed="true"><svg><use href="#i-user"/></svg>User Play</button>
+        <button data-play="v1" aria-pressed="false"><svg><use href="#i-ai"/></svg>AI Play <b>v1</b></button>
+        <button data-play="v2" aria-pressed="false"><svg><use href="#i-ai"/></svg>AI Play <b>v2</b></button>
+      </nav>
+      <button class="quiet" id="guide" aria-haspopup="dialog"><svg><use href="#i-book"/></svg>How it works</button>
+      <a class="source" href="https://github.com/jun0101oo/gogun" target="_blank" rel="noopener noreferrer" title="Source code, weights and ONNX models on GitHub"><svg aria-hidden="true"><use href="#i-code"/></svg>GitHub</a>
+    </header>
+
+    <div class="layout">
+      <section class="player box" aria-label="Gogun game">
+        <div class="screen">
+          <div id="game"></div>
+          <button id="playfield" hidden aria-label="Click or tap to jump. Press again in midair and hold to swing."></button>
+          <button id="ranking" hidden aria-label="Open local rankings" title="Local rankings"></button>
+          <div id="loading"><img src="./gogun.svg" alt="" width="66" height="50"><span id="loadText">Loading Gogun…</span></div>
+        </div>
+        <div class="controls" role="group" aria-label="Playback controls">
+          <button class="primary" id="pause" disabled><svg><use href="#i-play"/></svg><span>Start</span></button>
+          <button class="icon" id="step" title="Advance one frame" aria-label="Advance one frame" hidden><svg><use href="#i-next"/></svg></button>
+          <button class="quiet" id="restart" aria-label="Restart" title="Restart"><svg><use href="#i-restart"/></svg><span>Restart</span></button>
+          <label class="rate">
+            <span class="sr">Playback speed</span>
+            <select id="rate" title="Playback speed">
+              <option value="0.25">0.25×</option><option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option><option value="3">3×</option><option value="6">6×</option>
+            </select>
+            <svg><use href="#i-down"/></svg>
+          </label>
+          <button id="mute" class="icon" aria-label="Mute" aria-pressed="true" title="Unmute"><svg><use href="#i-mute"/></svg></button>
+        </div>
+      </section>
+
+      <aside class="readout box" aria-label="Live game data">
+        <div class="stats">
+          <div class="row"><span class="eyebrow">Score</span><span id="status" role="status">Loading</span></div>
+          <div class="points"><svg><use href="#i-coin"/></svg><strong id="score">0</strong></div>
+          <div class="row stage-line">
+            <div>Stage <strong id="stage">1</strong><span class="muted"> / 6</span></div>
+            <span class="muted"><span id="speed">0</span> px/frame</span>
+          </div>
+          <div class="meter"><progress id="progress" aria-label="Course progress" value="0" max="100"></progress></div>
+          <div class="row collected"><span>Coins collected</span><strong id="total">0</strong></div>
+          <div class="coin-row">
+            <div><span class="coin"></span>Gold <b id="gold">0</b></div>
+            <div><span class="coin silver"></span>Silver <b id="silver">0</b></div>
+            <div title="Complete a group of gold coins for a bonus"><svg><use href="#i-star"/></svg>Bonuses <b id="bonuses">0</b></div>
+          </div>
+        </div>
+        <div class="outputs">
+          <div><span>Action</span><strong><svg><use href="#i-activity"/></svg><span id="action">—</span></strong></div>
+          <div><span>Mouse button</span><strong id="button" data-down="false"><svg><use href="#i-mouse"/><path class="pressed" d="M12 2v8H5V9q0-7 7-7Z"/></svg><span>Up</span></strong></div>
+        </div>
+
+        <section class="model" id="model" hidden>
+          <div class="row model-head">
+            <h2><svg><use href="#i-circuit"/></svg>Network activity</h2>
+            <button id="inspect" aria-haspopup="dialog" disabled>Inspect<svg><use href="#i-open"/></svg></button>
+          </div>
+          <div class="row micro"><span id="strategy">Coin collector · v2</span><span id="tick">Frame 0</span></div>
+          <canvas id="network" role="img" aria-label="Neural network activity. Choose Inspect to see the connections, weights and live values."></canvas>
+          <button class="math" id="mouseMath" title="Inspect mouse weights" aria-label="Inspect the final mouse neuron" aria-haspopup="dialog" disabled>
+            <span>Σwx <b id="sum">0</b></span><span class="op">+</span>
+            <span>Bias <b id="bias">−0.5</b></span><span class="op">→</span>
+            <span>Mouse <b id="out">0</b></span>
+          </button>
+        </section>
+
+        <section id="manual">
+          <h2><svg><use href="#i-mouse"/></svg>How to play</h2>
+          <p>Cross six stages of rooftops. Collect every gold coin in a group for a bonus.</p>
+          <ol>
+            <li><b>Tap</b> to jump at the edge of a roof.</li>
+            <li><b>Press again in midair</b> to fire your hook.</li>
+            <li><b>Hold</b> to climb. <b>Release</b> to swing lower.</li>
+          </ol>
+          <div class="keys">Use a mouse, touch or <kbd>Space</kbd></div>
+        </section>
+      </aside>
+    </div>
+    <noscript>Enable JavaScript to play Gogun and inspect its neural networks.</noscript>
+  </main>
+
+  <dialog id="about" aria-labelledby="aboutTitle">
+    <div class="dialog-head">
+      <div><span class="eyebrow mint">How it works</span><h2 id="aboutTitle">Weight Space Programming</h2></div>
+      <button class="close icon" aria-label="Close guide" autofocus><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="dialog-content">
+      <p class="intro">Can a neural network clear six stages of Gogun without training? In this project, the rules for jumping and swinging are written directly into the network’s weights and biases. That’s weight space programming.</p>
+      <p>Every game tick, the network reads positions, speed and terrain from the Flash movie. A threshold neuron multiplies each input by its weight, adds the products and a bias, then switches on if the total reaches zero. Two outputs control Start and the mouse.</p>
+      <section class="example">
+        <h3>Try the v1 mouse neuron</h3>
+        <p>Toggle an input. Each lit signal adds 1. With a bias of −1.5, two signals are enough to press the button.</p>
+        <div id="exampleBits" role="group" aria-label="Example inputs">
+          <button aria-pressed="true">In play</button><button aria-pressed="false">On rope</button>
+          <button aria-pressed="false">Take off</button><button aria-pressed="false">Fire</button>
+        </div>
+        <output class="example-result"><span id="exampleMath"></span><strong id="exampleOut"></strong></output>
+      </section>
+      <h3>Two ways to play</h3>
+      <div class="explain"><b>v1</b><p><strong>Stage clearer.</strong> Five threshold layers check roof edges and hook reach. A gap can trigger a jump. A reachable tower can trigger a shot. This model never sees coins.</p></div>
+      <div class="explain"><b>v2</b><p><strong>Coin collector.</strong> The network scores feasible jumps and swings against a grid of gold and silver coins. It rewards complete gold groups. Seven memory values carry the chosen timing into later frames, with v1 available for recovery.</p></div>
+      <p>Use <strong>Inspect</strong> during AI play to pause, step one frame and follow a signal back to its source. The course changes on each run. The weights stay fixed.</p>
+      <details id="geometry">
+        <summary>How does a roof edge become a weight?</summary>
+        <p>Let <b>x</b> be the center of the first tile. The next tile is 150 pixels farther right. After one tick of scrolling, its center will be at <b>x + 150 − speed</b>.</p>
+        <p>One of Gogun’s support tests asks whether that center will still be at least 100 pixels from the left edge. Moving 100 to the other side gives this neuron.</p>
+        <code class="formula">1 × x − 1 × speed + 50 ≥ 0</code>
+        <p>The weights are +1 and −1. The bias is +50. Both models combine this test with the other edge and a check that the tile is a roof.</p>
+        <button id="traceRoof" class="quiet"><svg><use href="#i-circuit"/></svg>Inspect this neuron</button>
+      </details>
+      <details>
+        <summary>How did the two versions compare?</summary>
+        <p>Both played the same 1,000 simulated courses. Averages use the 994 courses both finished. Live games use the original game’s randomized layouts.</p>
+        <table><thead><tr><th>Model</th><th>Clears</th><th>Avg. coins</th><th>Avg. score</th></tr></thead>
+        <tbody><tr><td>v1</td><td>994</td><td>2,497</td><td>47,706</td></tr><tr><td>v2</td><td>1,000</td><td>3,461</td><td>82,357</td></tr></tbody></table>
+      </details>
+      <details>
+        <summary>Explore the programmed weights</summary>
+        <p>These are the source tables for both players. In v1, each row lists the bias and incoming weights. In v2, sparse rows store a name, a bias and pairs of source names and weights. Repeated coin filters share a single entry.</p>
+        <div class="downloads"><a href="./v1-weights.json" download>v1 weights · JSON</a><a href="./weights.json.gz" download>v2 weights · JSON.gz</a></div>
+        <p><a href="https://github.com/jun0101oo/gogun/tree/main/models" target="_blank" rel="noopener noreferrer">View both ONNX models and the code that builds the weights on GitHub</a></p>
+      </details>
+      <div class="fine">Gogun · Hangame Flash © NHN Corp. · English interface · Ruffle</div>
+    </div>
+  </dialog>
+
+  <dialog id="scope" aria-labelledby="scopeTitle">
+    <div class="dialog-head">
+      <div><span class="eyebrow mint" id="scopeModel">AI Play</span><h2 id="scopeTitle">Network inspector</h2></div>
+      <div class="scope-view" role="group" aria-label="Inspector view">
+        <button id="layersView" aria-pressed="true">Network</button>
+        <button id="unitView" aria-pressed="false">Neuron</button>
+      </div>
+      <div class="scope-controls">
+        <button class="quiet" id="freeze" aria-label="Pause"><svg><use href="#i-pause"/></svg><span>Pause</span></button>
+        <button class="quiet" id="advance" title="Advance one game frame" aria-label="Step one frame"><svg><use href="#i-next"/></svg><span>Step</span></button>
+      </div>
+      <button class="close icon" aria-label="Close inspector" autofocus><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="dialog-content">
+      <div class="row scope-line"><span id="architecture"></span><span id="scopeFrame"></span></div>
+      <div class="diagram">
+        <canvas id="wide" role="img" aria-label="Live architecture. Select any node here or choose its group in the inspector below."></canvas>
+        <div id="tip" hidden></div>
+        <div class="legend" id="legend"><span>Active</span><span>Inhibitory</span><span>Idle</span><span id="loopLegend">Feedback</span></div>
+        <div class="legend" id="unitLegend" hidden><span>Positive</span><span>Negative</span><span>Zero</span></div>
+      </div>
+      <div class="inspector-help"><p class="hint" id="hint">Each circle groups related signals. Select one to inspect its values.</p><button id="mouseUnit">Mouse output</button></div>
+      <div class="inspection">
+        <section class="unit">
+          <div class="picker">
+            <label><span>Group</span><select id="group"></select></label>
+            <label><span>Signal</span><select id="neuron"></select></label>
+          </div>
+          <div class="row calculation"><span id="activation"></span><b id="activationResult"></b></div>
+          <div class="table-wrap" tabindex="0" aria-label="Weighted inputs">
+            <table id="weights"><thead><tr><th>Source</th><th>Input</th><th>Weight</th><th>Product</th></tr></thead><tbody></tbody></table>
+            <div id="unitHint" hidden></div>
+          </div>
+        </section>
+        <section class="field">
+          <div class="row"><h3 id="fieldTitle"></h3><span id="fieldFrame"></span></div>
+          <canvas id="field" role="img"></canvas>
+          <div id="fieldStats"></div>
+          <p id="fieldNote"></p>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="records" aria-labelledby="recordsTitle">
+    <div class="dialog-head">
+      <div><span class="eyebrow mint">On this browser</span><h2 id="recordsTitle">Personal bests</h2></div>
+      <button class="close icon" aria-label="Close scores" autofocus><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="dialog-content"><table><thead><tr><th>Mode</th><th>Stage</th><th>Coins</th><th>Score</th></tr></thead><tbody id="bests"></tbody></table>
+    <p>Each mode keeps its highest completed or game-over score locally.</p></div>
+  </dialog>
+</body>
+</html>
